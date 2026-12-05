@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Android security risks on unauthorized streaming clones and 5-step cleanup guide">
+  <rect width="1200" height="675" fill="#0f172a"/>
+  <rect x="48" y="42" width="250" height="36" rx="18" fill="#7f1d1d"/>
+  <text x="173" y="65" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="15" font-weight="700" letter-spacing="1.2" fill="#fca5a5">ANDROID SECURITY AUDIT</text>
+  <text x="48" y="132" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="44" font-weight="800" fill="#ffffff">Is Movierulz Safe on Mobile Phones?</text>
+  <text x="48" y="168" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="22" fill="#94a3b8">4 common traps on clone streaming websites &amp; how to clean your Android browser</text>
+  <rect x="48" y="205" width="535" height="150" rx="16" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="78" y="248" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="24" font-weight="800" fill="#f87171">01. Fake CAPTCHA Push Traps</text>
+  <text x="78" y="286" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="18" fill="#cbd5e1">"Tap Allow to start video" hijacks Chrome</text>
+  <text x="78" y="316" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="18" fill="#cbd5e1">push notifications with spam virus alerts.</text>
+  <rect x="617" y="205" width="535" height="150" rx="16" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="647" y="248" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="24" font-weight="800" fill="#fb923c">02. Disguised APK Downloads</text>
+  <text x="647" y="286" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="18" fill="#cbd5e1">Fake download buttons drop unverified .apk</text>
+  <text x="647" y="316" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="18" fill="#cbd5e1">files bundled with aggressive mobile adware.</text>
+  <rect x="48" y="378" width="535" height="150" rx="16" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="78" y="421" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="24" font-weight="800" fill="#fbbf24">03. Pop-Under Tab Hijacking</text>
+  <text x="78" y="459" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="18" fill="#cbd5e1">First taps spawn hidden redirect tabs to</text>
+  <text x="78" y="489" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="18" fill="#cbd5e1">phishing pages and unlicensed betting traps.</text>
+  <rect x="617" y="378" width="535" height="150" rx="16" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="647" y="421" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="24" font-weight="800" fill="#c084fc">04. Scareware Virus Overlays</text>
+  <text x="647" y="459" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="18" fill="#cbd5e1">Vibrating alerts claiming "3 Viruses Found"</text>
+  <text x="647" y="489" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="18" fill="#cbd5e1">pressure users into rogue cleaner installs.</text>
+  <rect x="48" y="555" width="1104" height="72" rx="14" fill="#064e3b" stroke="#10b981" stroke-width="2"/>
+  <text x="600" y="599" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="22" font-weight="700" fill="#ecfdf5">Quick Fix: Revoke Chrome Notifications → Clear Cookies → Delete APKs → Run Play Protect</text>
+</svg>
