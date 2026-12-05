@@ -108,6 +108,8 @@ ul, ol { margin: 0 0 18px; padding-left: 22px; }
 li { margin-bottom: 8px; }
 code { background: var(--surface-alt); padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
 
+.label-bold { font-weight: 700; color: var(--text); }
+
 .meta-bar { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.88rem; color: var(--muted); margin-bottom: 22px; }
 .callout { padding: 16px 18px; border-radius: var(--radius); margin: 20px 0; font-size: 0.96rem; }
 .callout-primary { background: var(--accent-soft); border-left: 4px solid var(--accent); }
@@ -129,22 +131,23 @@ code { background: var(--surface-alt); padding: 2px 6px; border-radius: 4px; fon
 table { width: 100%; border-collapse: collapse; min-width: 580px; font-size: 0.92rem; }
 thead th { background: var(--surface-alt); text-align: left; font-weight: 700; padding: 12px 14px; border-bottom: 2px solid var(--border); }
 tbody td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tbody td:first-child { font-weight: 700; }
 tbody tr:last-child td { border-bottom: none; }
 tbody tr:nth-child(even) { background: var(--surface); }
 .table-note { font-size: 0.83rem; color: var(--muted); }
 
 .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; margin: 20px 0 10px; }
 .guide-card {
+  position: relative;
   display: block;
   padding: 18px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--bg);
-  text-decoration: none;
   color: var(--text);
   transition: border-color 0.15s ease, transform 0.15s ease;
 }
-.guide-card:hover { border-color: var(--accent); transform: translateY(-2px); color: var(--text); }
+.guide-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .card-tag {
   display: inline-block;
   font-size: 0.74rem;
@@ -158,6 +161,9 @@ tbody tr:nth-child(even) { background: var(--surface); }
   margin-bottom: 8px;
 }
 .guide-card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.guide-card h3 a { color: var(--text); text-decoration: none; }
+.guide-card h3 a::after { content: ""; position: absolute; inset: 0; }
+.guide-card:hover h3 a { color: var(--accent); }
 .guide-card p { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
 
 .faq-item { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px; background: var(--bg); }
