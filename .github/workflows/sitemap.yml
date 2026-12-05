@@ -1,0 +1,101 @@
+name: Auto-Update Sitemap
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '**/index.html'
+      - 'index.html'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generate sitemap.xml
+        run: |
+          python3 - << 'EOF'
+          import os
+          import subprocess
+          from datetime import date
+
+          DOMAIN = "https://movierulz26.site"
+          IGNORE_DIRS = {".git", ".github", "_templates", "assets"}
+          LEGAL_SLUGS = {"about", "contact", "disclaimer", "dmca", "privacy-policy", "terms"}
+
+          urls = []
+
+          for root, dirs, files in os.walk("."):
+              dirs[:] = [d for d in dirs if d not in IGNORE_DIRS and not d.startswith(".")]
+              if "index.html" not in files:
+                  continue
+
+              filepath = os.path.join(root, "index.html")
+              rel_dir = os.path.relpath(root, ".")
+
+              if rel_dir == ".":
+                  loc = f"{DOMAIN}/"
+                  priority = "1.0"
+                  changefreq = "weekly"
+              else:
+                  slug_path = rel_dir.replace(os.sep, "/")
+                  loc = f"{DOMAIN}/{slug_path}/"
+                  if slug_path == "blog":
+                      priority = "0.8"
+                      changefreq = "weekly"
+                  elif slug_path.startswith("blog/"):
+                      priority = "0.8"
+                      changefreq = "monthly"
+                  elif slug_path in LEGAL_SLUGS:
+                      priority = "0.3"
+                      changefreq = "yearly"
+                  else:
+                      priority = "0.6"
+                      changefreq = "monthly"
+
+              lastmod = subprocess.check_output(
+                  ["git", "log", "-1", "--format=%cs", "--", filepath],
+                  text=True
+              ).strip() or date.today().isoformat()
+
+              urls.append((priority, loc, lastmod, changefreq))
+
+          urls.sort(key=lambda x: (-float(x[0]), x[1]))
+
+          lines = [
+              '<?xml version="1.0" encoding="UTF-8"?>',
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+          ]
+          for priority, loc, lastmod, changefreq in urls:
+              lines.extend([
+                  "  <url>",
+                  f"    <loc>{loc}</loc>",
+                  f"    <lastmod>{lastmod}</lastmod>",
+                  f"    <changefreq>{changefreq}</changefreq>",
+                  f"    <priority>{priority}</priority>",
+                  "  </url>"
+              ])
+          lines.append("</urlset>")
+
+          with open("sitemap.xml", "w", encoding="utf-8") as f:
+              f.write("\n".join(lines) + "\n")
+          EOF
+
+      - name: Commit updated sitemap.xml
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet sitemap.xml; then
+            git add sitemap.xml
+            git commit -m "chore: auto-update sitemap.xml [skip ci]"
+            git push
+          fi
